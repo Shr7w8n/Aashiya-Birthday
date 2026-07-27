@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- ✏️ CHANGE 1: Browser tab title -->
+  <title>Someone Special's Birthday 🎂</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Petit+Formal+Script&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #ff6b9d, #ffc3a0, #ffd166, #ff9ff3);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      color: white;
+    }
+
+    @keyframes gradientMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── START SCREEN ── */
+    #startScreen {
+      position: fixed; inset: 0; z-index: 999;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 1.6rem;
+      background: linear-gradient(135deg, #ff6b9d, #ffc3a0, #ffd166, #ff9ff3);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      transition: opacity 0.9s ease;
+    }
+    #startScreen.fade-out { opacity: 0; pointer-events: none; }
+
+    .start-emoji { font-size: 5rem; animation: bounce 1.6s ease-in-out infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-16px); }
+    }
+
+    .start-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      letter-spacing: 0.06em;
+    }
+
+    #startBtn {
+      padding: 18px 48px;
+      font-size: 1.2rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      border: none; border-radius: 50px; cursor: pointer;
+      background: white; color: #ff4d88;
+      box-shadow: 0 0 30px rgba(255,255,255,0.7), 0 8px 24px rgba(255,77,136,0.3);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    #startBtn:hover { transform: scale(1.08); box-shadow: 0 0 48px rgba(255,255,255,0.9); }
+
+    /* ── MAIN CONTENT ── */
+    #mainContent {
+      opacity: 0; pointer-events: none;
+      transition: opacity 1.1s ease 0.4s;
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 80px;
+      min-height: 100vh;
+    }
+    #mainContent.visible { opacity: 1; pointer-events: all; }
+
+    /* ── BALLOON ROW ── */
+    .balloon-row {
+      display: flex; justify-content: center; gap: 0.5rem;
+      margin-bottom: 1.4rem; margin-top: 20px;
+    }
+    .balloon-top {
+      font-size: 2.4rem; display: inline-block;
+      animation: sway ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    .balloon-top:nth-child(1) { animation-duration: 2.8s; animation-delay: 0s; }
+    .balloon-top:nth-child(2) { animation-duration: 3.2s; animation-delay: 0.4s; }
+    .balloon-top:nth-child(3) { animation-duration: 2.5s; animation-delay: 0.2s; }
+    .balloon-top:nth-child(4) { animation-duration: 3.5s; animation-delay: 0.6s; }
+    .balloon-top:nth-child(5) { animation-duration: 2.9s; animation-delay: 0.1s; }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-6deg); }
+      50%       { transform: rotate(6deg); }
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1.5px solid rgba(255,255,255,0.45);
+      border-radius: 2.5rem;
+      padding: 3rem 3.5rem 2.8rem;
+      max-width: 700px;
+      width: 92%;
+      text-align: center;
+      box-shadow: 0 8px 48px rgba(200,100,160,0.2), inset 0 1px 0 rgba(255,255,255,0.5);
+      animation: cardAppear 1s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(36px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── HEADING ── */
+    h1 {
+      font-family: 'Petit Formal Script', cursive;
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      margin-bottom: 0.25rem;
+      text-shadow: 0 0 28px rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.08);
+      animation: pulse 2.4s ease-in-out infinite;
+      line-height: 1.3;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.03); }
+    }
+
+    .birthday-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 1.4rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 0.8rem;
+      justify-content: center; margin-bottom: 1.6rem;
+    }
+    .divider span { font-size: 1rem; opacity: 0.8; }
+    .divider-line {
+      flex: 1; max-width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+    }
+
+    /* ── MESSAGE ── */
+    #message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.2vw, 1.22rem);
+      line-height: 2;
+      margin-bottom: 1.6rem;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      text-align: left;
+      padding: 0 0.5rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 1.1em;
+      background: white;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 0.75s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── SIGNATURE ── */
+    .sig {
+      font-family: 'Petit Formal Script', cursive;
+      font-size: 1.5rem;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+    .sig.show { opacity: 1; }
+
+    /* ── ENDING EMOJIS ── */
+    .emoji-row { font-size: 1.8rem; min-height: 2rem; text-align: center; }
+    .emoji-row span {
+      display: inline-block; margin: 0 3px;
+      animation: pop 0.5s ease backwards;
+    }
+    @keyframes pop {
+      from { transform: scale(0) rotate(-20deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+
+    /* ── MUSIC BUTTON ── */
+    #music-btn {
+      position: fixed; top: 1.3rem; right: 1.5rem; z-index: 9999;
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.2); backdrop-filter: blur(12px);
+      cursor: pointer; font-size: 22px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(255,100,160,0.3);
+      transition: background 0.3s;
+    }
+    #music-btn:hover { background: rgba(255,255,255,0.35); }
+    #music-btn.spinning { animation: spin 2.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── MUSIC BADGE ── */
+    #music-badge {
+      position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+      z-index: 9999; font-size: 0.72rem; letter-spacing: 0.13em; text-transform: uppercase;
+      background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.4); border-radius: 2rem;
+      padding: 0.4rem 1.3rem; white-space: nowrap;
+      font-weight: 600; font-family: 'Jost', sans-serif;
+    }
+    .note { display: inline-block; animation: noteFloat 1.4s ease-in-out infinite; margin-right: 4px; }
+    @keyframes noteFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+
+    /* ── FLOATING DECORATIONS ── */
+    .bg-balloon, .heart, .sparkle, .confetti, .sunflower {
+      position: fixed; pointer-events: none; z-index: 1;
+    }
+    .bg-balloon { animation: floatUp linear infinite; }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(-3deg); opacity: 0.9; }
+      to   { transform: translateY(-115vh) rotate(3deg); opacity: 0.2; }
+    }
+    .heart { animation: heartFloat linear infinite; }
+    @keyframes heartFloat {
+      from { transform: translateY(0) rotate(0deg); opacity: 1; }
+      to   { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+    .sparkle { animation: twinkle ease-in-out infinite; }
+    @keyframes twinkle {
+      0%,100% { opacity: 0.15; transform: scale(0.8); }
+      50%      { opacity: 1;    transform: scale(1.2); }
+    }
+    .sunflower { animation: sunflowerFloat linear infinite; }
+    @keyframes sunflowerFloat {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.9; }
+      50%  { transform: translateY(-50vh) rotate(180deg) scale(1.1); opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(0.9); opacity: 0; }
+    }
+    .confetti { animation: confettiFall linear infinite; border-radius: 2px; }
+    @keyframes confettiFall {
+      from { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      to   { transform: translateY(105vh) rotate(720deg); opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen">
+  <div class="start-emoji">🌻</div>
+
+  <!-- ✏️ CHANGE 2: Hint text -->
+  <div class="start-label">Someone has a little surprise for you... 🌸</div>
+
+  <!-- ✏️ CHANGE 3: Button label -->
+  <button id="startBtn">Open Your Birthday Surprise 🎁</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+  <div class="balloon-row">
+    <span class="balloon-top">🌻</span>
+    <span class="balloon-top">🎈</span>
+    <span class="balloon-top">🌻</span>
+    <span class="balloon-top">🎈</span>
+    <span class="balloon-top">🌻</span>
+  </div>
+
+  <div class="card">
+
+    <!-- ✏️ CHANGE 4: Her name in the heading -->
+    <h1>Happy Birthday, AASHIYAAAA! 🎉</h1>
+
+    <!-- ✏️ CHANGE 5: Subtitle -->
+    <div class="birthday-sub">a day as beautiful as you</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span>✦</span><span>🌻</span><span>✦</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div id="message">
+      <span id="typed-text"></span><span class="cursor"></span>
+    </div>
+
+    <!-- ✏️ CHANGE 7: Your sign-off -->
+    <div class="sig" id="sig">with all my love and prayers, Shrawan ✨</div>
+
+    <div class="emoji-row" id="emojiRow"></div>
+  </div>
+</div>
+
+<button id="music-btn" aria-label="Play/pause music">🎶</button>
+
+<!-- ✏️ CHANGE 5: Rename your mp3 to aashish.mp3 and place in same folder -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="aashish.mp3" type="audio/mpeg"/>
+</audio>
+
+<!-- ✏️ CHANGE 6: Music badge text -->
+<div id="music-badge"><span class="note">♪</span> Aashish — Bipul Chettri</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   ✏️  CHANGE 7 — YOUR WISH MESSAGE
+   One line per quote. Use "" for a paragraph gap.
+   You can have as many lines as you want — it scrolls!
+════════════════════════════════════════════════════ */
+const MESSAGE_LINES = [
+  "Dear Aashiyaaa! 🌸",
+  "",
+  "Happy Birthday to you, On this special day", 
+  "I wish you all the happiness and things you aspire to have in your life,",
+  "I hope you have joyful life and every moment filled with happiness",
+  "and your beautiful smile and I wish god gives you enough courage", 
+  "and strength to chase the dreams that you see for yourself and your family.",
+  "",
+  "For the journey, you have had, I can not feel much prouder",
+   "and more excited for what awaits for you in the next stages of your life.",
+  "Truly,You have came a long way 🌙 ",
+  "and I know you will continue to travel that distance",
+  "",
+  "You only deserve the best things in your life, Aashiya.",
+  "Lastly, Sending you nothing but much love",
+   "tons of wishes, prayers and my apologies.",
+  "Have a day as special as you.",
+  "From a friend to a friend! ✨",
+];
+
+/* ✏️ CHANGE 8 — ENDING EMOJIS after message finishes */
+const ENDING_EMOJIS = ["🌻","🎂","🎉","🎈","🌸","💖","✨","🎀","🥂"];
+
+/* ════════════ NO NEED TO EDIT BELOW ════════════ */
+
+const confettiColors = ["#ff6b9d","#ffd166","#c084fc","#60cfff","#ff9ff3","#fff","#ffc3a0","#ffe066"];
+const balloonEmojis  = ["🎈","🎀","🎊","🌸","💜"];
+const heartEmojis    = ["❤️","💖","💕","💗","💓"];
+const sparkleEmojis  = ["✨","⭐","💫","🌟"];
+const sunflowerPositions = [8,22,38,55,70,85,93];
+
+/* Floating balloons */
+function spawnBgBalloon() {
+  const el = document.createElement("div");
+  el.className = "bg-balloon";
+  el.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+  el.style.cssText = `left:${Math.random()*92}vw;bottom:-80px;font-size:${44+Math.random()*32}px;animation-duration:${8+Math.random()*9}s;animation-delay:${Math.random()*3}s;`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 18000);
+}
+for (let i = 0; i < 6; i++) setTimeout(spawnBgBalloon, i * 1000);
+setInterval(spawnBgBalloon, 2600);
+
+/* Floating hearts */
+function spawnHeart() {
+  const el = document.createElement("div");
+  el.className = "heart";
+  el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  el.style.cssText = `left:${Math.random()*100}vw;bottom:-40px;font-size:${14+Math.random()*16}px;animation-duration:${6+Math.random()*6}s;animation-delay:${Math.random()*3}s;`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 13000);
+}
+for (let i = 0; i < 12; i++) setTimeout(spawnHeart, i * 500);
+setInterval(spawnHeart, 1400);
+
+/* Sunflowers floating up */
+function spawnSunflower() {
+  const el = document.createElement("div");
+  el.className = "sunflower";
+  el.textContent = "🌻";
+  el.style.cssText = `left:${Math.random()*95}vw;bottom:-60px;font-size:${28+Math.random()*28}px;animation-duration:${10+Math.random()*8}s;animation-delay:${Math.random()*4}s;`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 19000);
+}
+for (let i = 0; i < 6; i++) setTimeout(spawnSunflower, i * 1200);
+setInterval(spawnSunflower, 2800);
+
+/* Static sparkles */
+for (let i = 0; i < 28; i++) {
+  const el = document.createElement("div");
+  el.className = "sparkle";
+  el.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+  el.style.cssText = `left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${12+Math.random()*14}px;animation-duration:${1.5+Math.random()*2.5}s;animation-delay:${Math.random()*2}s;`;
+  document.body.appendChild(el);
+}
+
+/* Confetti rain */
+function spawnConfetti() {
+  const el = document.createElement("div");
+  el.className = "confetti";
+  const sz = 7 + Math.random() * 8;
+  el.style.cssText = `left:${Math.random()*100}vw;top:-20px;width:${sz}px;height:${sz}px;background:${confettiColors[Math.floor(Math.random()*confettiColors.length)]};border-radius:${Math.random()>0.5?'50%':'3px'};animation-duration:${5+Math.random()*8}s;animation-delay:${Math.random()*4}s;`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 14000);
+}
+for (let i = 0; i < 55; i++) setTimeout(spawnConfetti, i * 180);
+setInterval(spawnConfetti, 600);
+
+/* Typewriter */
+const typedEl  = document.getElementById("typed-text");
+const sigEl    = document.getElementById("sig");
+const emojiRow = document.getElementById("emojiRow");
+const fullText = MESSAGE_LINES.join("\n");
+let charIndex  = 0;
+let typing     = false;
+
+function typeNext() {
+  if (!typing) return;
+  if (charIndex >= fullText.length) {
+    document.querySelector(".cursor").style.display = "none";
+    sigEl.classList.add("show");
+    setTimeout(showEmojis, 800);
+    return;
+  }
+  const ch = fullText[charIndex];
+  if (ch === "\n") {
+    typedEl.innerHTML += "<br/>";
+    charIndex++;
+    /* Auto-scroll as text grows */
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    setTimeout(typeNext, 300);
+  } else {
+    typedEl.innerHTML += ch === " " ? "&nbsp;" : ch;
+    charIndex++;
+    const pause = ["," ,".", "!", "?", "—"].includes(ch) ? 190 : 40;
+    setTimeout(typeNext, pause);
+  }
+}
+
+function showEmojis() {
+  ENDING_EMOJIS.forEach((e, i) => {
+    const s = document.createElement("span");
+    s.textContent = e;
+    s.style.animationDelay = `${i * 0.14}s`;
+    emojiRow.appendChild(s);
+  });
+  setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }), 200);
+}
+
+/* Start button */
+const musicBtn = document.getElementById("music-btn");
+const audio    = document.getElementById("bgMusic");
+let playing    = false;
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  const screen  = document.getElementById("startScreen");
+  const content = document.getElementById("mainContent");
+  screen.classList.add("fade-out");
+
+  /* Auto-play music on click */
+  audio.volume = 0.75;
+  audio.play().catch(() => {});
+  musicBtn.classList.add("spinning");
+  playing = true;
+
+  setTimeout(() => {
+    screen.style.display = "none";
+    content.classList.add("visible");
+    typing = true;
+    typeNext();
+  }, 900);
+});
+
+/* Music toggle button */
+musicBtn.addEventListener("click", () => {
+  if (!playing) {
+    audio.play().catch(() => {});
+    musicBtn.textContent = "🎶";
+    musicBtn.classList.add("spinning");
+    playing = true;
+  } else {
+    audio.pause();
+    musicBtn.textContent = "🎵";
+    musicBtn.classList.remove("spinning");
+    playing = false;
+  }
+});
+</script>
+</body>
+</html>
